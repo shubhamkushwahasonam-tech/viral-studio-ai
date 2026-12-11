@@ -37,7 +37,7 @@ jobs:
 
       - name: Build standalone release APK
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew assembleRelease -Pandroid.enableMinifyInReleaseBuilds=false --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
