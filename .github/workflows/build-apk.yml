@@ -35,15 +35,15 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Build debug APK
+      - name: Build standalone release APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleRelease -Pandroid.enableMinifyInReleaseBuilds=false --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: viral-studio-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Publish GitHub release
@@ -52,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v1-${GITHUB_RUN_ID}"
-          gh release create "$tag" android/app/build/outputs/apk/debug/app-debug.apk \
+          gh release create "$tag" android/app/build/outputs/apk/release/app-release.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Viral Studio APK ${GITHUB_RUN_ID}" \
-            --notes "Install the APK on Android. Enable Install unknown apps for the browser/download app."
+            --title "Viral Studio Android APK ${GITHUB_RUN_ID}" \
+            --notes "Standalone Android APK. Enable Install unknown apps for the browser/download app."
